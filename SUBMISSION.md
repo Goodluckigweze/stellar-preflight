@@ -25,7 +25,7 @@ No keys. No custody. The checker only reads public Horizon data and cannot move 
 - Wallet SDK: one dependency free engine file, one checkPayment function, verified live against Stellar testnet on seven seeded cases.
 - Agent tool: MCP server with one check_payment tool, verified by command line. Missing memo returns red with a stop verdict.
 - Live preview: static GitHub Pages page, throwaway testnet wallet funded by Friendbot, five seeded cases, red blocks signing in the send screen.
-- Package: published on GitHub Packages as @goodluckigweze/stellar-preflight, no runtime dependencies, MCP server included as a command.
+- Package: published on GitHub Packages as @goodluckigweze/stellar-preflight version 1.0.0, public, no runtime dependencies, MCP server included as a command.
 - Tests: engine tests 6 of 6 green with mocked Horizon.
 
 ## Proof
