@@ -62,6 +62,26 @@ function updateSend() {
     : lastVerdict === "amber" ? "I read the warning, sign and send" : "Sign and send on testnet";
 }
 
+// Integration tabs: wallet, agent, verdict. One panel visible at a time.
+const tabBtns = [...document.querySelectorAll("[data-tab]")];
+function selectTab(name) {
+  tabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+  document.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== name; });
+}
+tabBtns.forEach(b => b.onclick = () => selectTab(b.dataset.tab));
+
+// Copy buttons for the integration snippets.
+document.querySelectorAll("[data-copy]").forEach(btn => btn.onclick = async () => {
+  const text = document.getElementById(btn.dataset.copy).textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "Copied";
+  } catch {
+    btn.textContent = "Select and copy";
+  }
+  setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+});
+
 $("send").onclick = async () => {
   const server = new StellarSdk.Horizon.Server("https://horizon-testnet.stellar.org");
   $("txout").textContent = "Submitting...";

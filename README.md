@@ -29,6 +29,30 @@ So Preflight is built to live inside the send flow: one engine, three surfaces.
    There is no global Stellar switch, each wallet integrates once. Freighter and others
    can adopt it without trusting a server, the checks run locally against Horizon.
 
+## Add it to a wallet, three steps
+
+1. Copy `src/engine.js` in. One file, no dependencies, read only.
+   It never sees a secret key and cannot move funds.
+2. When the user taps Send, call `checkPayment` with what they typed:
+   destination, asset, issuer, amount, memo, network, source.
+3. Act on the colour. Red blocks signing and shows the fix.
+   Amber shows the warning and lets the user confirm. Green signs as normal.
+
+```js
+import { checkPayment } from "./src/engine.js";
+
+const r = await checkPayment({
+  destination, assetCode: "USDC", issuer,
+  amount: "100", memo, network: "mainnet", source
+});
+if (r.verdict === "red") blockSigning(r.checks);
+```
+
+For an agent: add `mcp/server.mjs` to the MCP config and set one rule,
+call `check_payment` before signing, red means stop.
+Honest limit: there is no global Stellar switch. Each wallet adds this once.
+Nobody can force Freighter or any other wallet to adopt it.
+
 ## What it checks
 
 - Address checksum, catches bad copy paste

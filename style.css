@@ -36,6 +36,13 @@ input,select{width:100%;margin-top:6px;padding:12px;border:2px solid #141310;bor
 .tag.pass{background:#c9f2d4}.tag.warn{background:#ffe9a8}.tag.fail{background:#ffc9c2}
 #checks p{margin:8px 0 0;color:#33302a}
 #checks .fix{font-weight:700}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tabs button[aria-selected="true"]{background:#f5c518}
+.steps{margin:0 0 18px;padding-left:22px;display:grid;gap:12px;max-width:760px}
+.steps li{line-height:1.55}
+.codewrap{position:relative}
+.codewrap pre{margin:0}
+.copybtn{position:absolute;top:10px;right:10px;padding:6px 14px;font-size:13px;background:#f5c518}
 pre{background:#141310;color:#f6f1e7;padding:18px;border-radius:14px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:13px}
 code{font-family:"IBM Plex Mono",monospace;background:#eee7d6;padding:2px 6px;border-radius:6px}
 footer{padding:30px 5vw 50px;color:#4a463c}
