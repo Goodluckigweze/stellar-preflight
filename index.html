@@ -107,15 +107,28 @@
 
 <section class="panel proof" aria-label="Testnet proof">
   <h2>Proof on Stellar testnet</h2>
-  <p class="note">Not a mockup. These setup transactions landed on testnet on 18 Dec 2026.
+  <p class="note">Not a mockup. Thirteen setup and payment transactions landed on Stellar testnet on 18 Dec 2026,
+  every one verified successful on Horizon. Full record in proof.json in the repo.
   The seeded cases above read the same accounts live from Horizon.</p>
   <ul class="hashes">
-    <li><span>Memo required flag</span><code>05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2</code></li>
-    <li><span>USDX issued</span><code>63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c</code></li>
-    <li><span>Green proof payment, 25 USDX with memo</span><code>af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a</code></li>
+    <li><span>Seed: memo required flag</span><code>05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2</code></li>
+    <li><span>Seed: receiver trustline</span><code>db433ed6bc2072f7ec0da02afad38c7d6ba60aa7fae8f60318036d109b0bdfc3</code></li>
+    <li><span>Seed: sender trustline</span><code>68dcff95b99f308019ea99a7b39dd798bce86f8f220f0af9518b1930dbcdb3a4</code></li>
+    <li><span>Seed: USDX issued</span><code>63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c</code></li>
+    <li><span>Seed: green payment 25 USDX with memo</span><code>af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a</code></li>
+    <li><span>Proof run: memo required flag</span><code>b5ddc14d2814452a4ab73d5f7651dac94bc16f92e08adbc859ffa759a79a9953</code></li>
+    <li><span>Proof run: issuer clawback flag</span><code>2e7eea8878bdf6c2fb402167e1b48d28427ebfa261207033cece030b70698d36</code></li>
+    <li><span>Proof run: receiver trustline</span><code>b94ef8338a8c496279cef565a1a5e38738716cca5aac2fb4aac9920cdc694df7</code></li>
+    <li><span>Proof run: payer trustline</span><code>5556b656171ebbb23179010a31a8c57438f0b4ff88badb8be40d44ff5657dea6</code></li>
+    <li><span>Proof run: USDX issued</span><code>727e4ccf1dfceb0d4c17034d55e736fee89219f286c714e7b7fe32306a86c134</code></li>
+    <li><span>Proof run: exchange payment WITH memo landed</span><code>ccd29d83feca49633edb9fee94cbc261fa957348384cef24d8a6f4cd4f537474</code></li>
+    <li><span>Proof run: USDX payment landed</span><code>b6dcd20a3a36e1cc9ca5262935833da901ddf347cd3af6e9195e5678088faa79</code></li>
+    <li><span>Proof run: new account creation landed</span><code>aeda75c664d765e271778816c68816e89b60030dc0893d8869d553c92c565cf1</code></li>
   </ul>
-  <p class="note">Engine tests 6 of 6 green. Wallet SDK verified live 7 of 7 seeded cases.
-  Agent MCP tool verified by command line: missing memo returns red, stop, do not sign.</p>
+  <p class="note">Engine tests 6 of 6 green. Expanded proof run verdicts: exchange no memo red,
+  with memo green, fake USDC red, real USDC no trustline red, typo address red,
+  new account amber, clawback issuer amber. Agent demo: node scripts/demo-agent.mjs,
+  the Stellar Preflight Demo Agent stops itself on red and goes on green.</p>
 </section>
 
 <section id="integrate" class="panel">

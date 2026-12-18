@@ -29,7 +29,17 @@ No keys. No custody. The checker only reads public Horizon data and cannot move 
 
 ## Proof
 
-Testnet setup transactions landed on 18 Dec 2026. Memo required flag, USDX issue and a green proof payment of 25 USDX with memo. Full hashes are in the README proof section and on the live page.
+Thirteen testnet transactions landed on 18 Dec 2026 across two runs, every one
+verified successful on Horizon: memo required flags, trustlines, USDX issue,
+a green payment with memo, an exchange payment with memo, an account creation
+payment, and a clawback issuer flag. Full hashes are in seed.json, proof.json,
+the README proof section and on the live page. Re-run with npm run proof.
+
+Agent proof is named and runnable: node scripts/demo-agent.mjs runs the
+Stellar Preflight Demo Agent, a Node MCP client that stops itself on red.
+Wallet code proof: node scripts/demo-wallet-sdk.mjs.
+
+Demo video plan and criteria are in DEMO_VIDEO.md.
 
 ## Honest limits
 

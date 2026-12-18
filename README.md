@@ -121,6 +121,9 @@ in the browser, kept in memory only, and gone on refresh. Testnet only.
 npm test          # engine tests, mocked Horizon
 npm run mcp       # MCP server on stdio
 npm run seed      # seed fresh testnet cases, writes seed.json
+npm run proof     # expanded proof run, writes proof.json
+node scripts/demo-wallet-sdk.mjs  # copied wallet code, running
+node scripts/demo-agent.mjs       # named demo agent stops on red
 ```
 
 Demo page is static. Open `index.html` through any static server, or use the live link above.
@@ -129,18 +132,41 @@ No backend, no Codespace, nothing to keep awake.
 
 ## Testnet proof
 
-Seeded accounts are in `seed.json`, funded by Friendbot on 2026-12-18:
-issuer, exchange style account, friend without trustline, good receiver, sender.
-The seed finish ran on 2026-12-18 and every setup transaction landed on testnet:
+Two runs, thirteen transactions, every one verified successful on Horizon.
+Seeded accounts are in `seed.json`. The expanded proof run is in `proof.json`,
+re-run any time with `npm run proof`. Fresh throwaway accounts each run,
+funded free by Friendbot, secret keys in memory only and never written.
 
-- Memo required flag: `05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2`
-- USDX issued: `63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c`
-- Green proof payment, 25 USDX with memo: `af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a`
+Seed run, 18 Dec 2026, the accounts the live preview presets read:
 
-All five demo presets were then verified live against testnet Horizon:
-exchange deposit without memo red, fake USDC red, real USDC with no trustline red,
-correct payment green, typo address red. The same payment with a memo added
-returns green, so the warning clears when the user fixes the problem.
+- Seed: memo required flag: `05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2`
+- Seed: receiver trustline: `db433ed6bc2072f7ec0da02afad38c7d6ba60aa7fae8f60318036d109b0bdfc3`
+- Seed: sender trustline: `68dcff95b99f308019ea99a7b39dd798bce86f8f220f0af9518b1930dbcdb3a4`
+- Seed: USDX issued: `63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c`
+- Seed: green payment 25 USDX with memo: `af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a`
+
+Expanded proof run, 18 Dec 2026 17:18 UTC, fresh accounts:
+
+- Proof run: memo required flag: `b5ddc14d2814452a4ab73d5f7651dac94bc16f92e08adbc859ffa759a79a9953`
+- Proof run: issuer clawback flag: `2e7eea8878bdf6c2fb402167e1b48d28427ebfa261207033cece030b70698d36`
+- Proof run: receiver trustline: `b94ef8338a8c496279cef565a1a5e38738716cca5aac2fb4aac9920cdc694df7`
+- Proof run: payer trustline: `5556b656171ebbb23179010a31a8c57438f0b4ff88badb8be40d44ff5657dea6`
+- Proof run: USDX issued: `727e4ccf1dfceb0d4c17034d55e736fee89219f286c714e7b7fe32306a86c134`
+- Proof run: exchange payment WITH memo landed: `ccd29d83feca49633edb9fee94cbc261fa957348384cef24d8a6f4cd4f537474`
+- Proof run: USDX payment landed: `b6dcd20a3a36e1cc9ca5262935833da901ddf347cd3af6e9195e5678088faa79`
+- Proof run: new account creation landed: `aeda75c664d765e271778816c68816e89b60030dc0893d8869d553c92c565cf1`
+
+Engine verdicts recorded in that same run, against those live accounts:
+exchange deposit without memo red, same payment with memo green, fake USDC red,
+real Circle USDC with no trustline red, typo address red, brand new account amber,
+USDX from a clawback enabled issuer amber with the warning named. The warning
+clears when the user fixes the problem, and amber never silently passes as green.
+
+Agent proof, named and runnable: `node scripts/demo-agent.mjs` runs the
+Stellar Preflight Demo Agent, a Node MCP client. It calls check_payment before
+signing, gets red on the missing memo, and stops itself. With the memo added
+it gets green. Wallet SDK proof: `node scripts/demo-wallet-sdk.mjs` runs the
+copied code exactly as a wallet developer pastes it, red verdict, block signing.
 
 Honest limit: testnet accounts are throwaway and Friendbot funded. The seed
 script creates fresh accounts each run, retries a lost Horizon response by

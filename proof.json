@@ -1,0 +1,138 @@
+{
+  "network": "testnet",
+  "runAt": "2026-12-18T17:18:20.199Z",
+  "note": "Fresh throwaway accounts funded by Friendbot. Secret keys stayed in memory and were never written. Re-run with npm run proof.",
+  "accounts": {
+    "payer": "GA7ERH57RWVQ5V7L2KYFBLM7NU6CGQEBX3DAZ6EQ523ZG5ORPMMCNRVA",
+    "exchange": "GA5NBCDGS7GRHMF5NTVWAGZGXYQFT6643ZHGTEH46KYZBNBPNJ6NG4DS",
+    "receiver": "GDBVBCBAQGS5GTL3FVB3JF6EILCM2HQFA6WHVMFZUHMGQLEB57XC32OF",
+    "issuer": "GANZADBA2TX3JNWSOWBYNPKP2JEAZ6BQ23BZFEWOUVPQ5JTP72B6D5SS",
+    "noTrustline": "GCKMIECHJYPIEDOA53RX7JZVJX5XJQAFOGRNJZ5KC3OEFFWSOBA6W2R7",
+    "createdAccount": "GAGZMOUBVA3VIZ2WJYGNCI6O65J7B3BOSNWZ4IDIXZDOARMQKI3CDZRC"
+  },
+  "transactions": {
+    "memoRequired": "b5ddc14d2814452a4ab73d5f7651dac94bc16f92e08adbc859ffa759a79a9953",
+    "issuerClawbackFlag": "2e7eea8878bdf6c2fb402167e1b48d28427ebfa261207033cece030b70698d36",
+    "receiverTrustline": "b94ef8338a8c496279cef565a1a5e38738716cca5aac2fb4aac9920cdc694df7",
+    "payerTrustline": "5556b656171ebbb23179010a31a8c57438f0b4ff88badb8be40d44ff5657dea6",
+    "issueUsdx": "727e4ccf1dfceb0d4c17034d55e736fee89219f286c714e7b7fe32306a86c134",
+    "exchangePaymentWithMemo": "ccd29d83feca49633edb9fee94cbc261fa957348384cef24d8a6f4cd4f537474",
+    "usdxPayment": "b6dcd20a3a36e1cc9ca5262935833da901ddf347cd3af6e9195e5678088faa79",
+    "accountCreation": "aeda75c664d765e271778816c68816e89b60030dc0893d8869d553c92c565cf1"
+  },
+  "verdicts": {
+    "exchangeNoMemo": {
+      "verdict": "red",
+      "failedOrWarned": [
+        "memo:fail"
+      ]
+    },
+    "exchangeWithMemo": {
+      "verdict": "green",
+      "failedOrWarned": []
+    },
+    "fakeUsdc": {
+      "verdict": "red",
+      "failedOrWarned": [
+        "issuer:fail",
+        "trustline:fail",
+        "issuer-flags:warn",
+        "source:fail"
+      ]
+    },
+    "realUsdcNoTrustline": {
+      "verdict": "red",
+      "failedOrWarned": [
+        "trustline:fail",
+        "source:fail"
+      ]
+    },
+    "correctUsdx": {
+      "verdict": "amber",
+      "failedOrWarned": [
+        "issuer-flags:warn"
+      ]
+    },
+    "typoAddress": {
+      "verdict": "red",
+      "failedOrWarned": [
+        "address:fail"
+      ]
+    },
+    "newAccount": {
+      "verdict": "amber",
+      "failedOrWarned": [
+        "account:warn"
+      ]
+    }
+  },
+  "verifiedOnHorizon": {
+    "memoRequired": {
+      "hash": "b5ddc14d2814452a4ab73d5f7651dac94bc16f92e08adbc859ffa759a79a9953",
+      "successful": true,
+      "ledger": 6318121,
+      "createdAt": "2026-12-18T17:17:40Z"
+    },
+    "trustline": {
+      "hash": "db433ed6bc2072f7ec0da02afad38c7d6ba60aa7fae8f60318036d109b0bdfc3",
+      "successful": true,
+      "ledger": 6317498,
+      "createdAt": "2026-12-18T16:25:45Z"
+    },
+    "senderTrustline": {
+      "hash": "68dcff95b99f308019ea99a7b39dd798bce86f8f220f0af9518b1930dbcdb3a4",
+      "successful": true,
+      "ledger": 6317499,
+      "createdAt": "2026-12-18T16:25:50Z"
+    },
+    "issueUsdx": {
+      "hash": "727e4ccf1dfceb0d4c17034d55e736fee89219f286c714e7b7fe32306a86c134",
+      "successful": true,
+      "ledger": 6318125,
+      "createdAt": "2026-12-18T17:18:00Z"
+    },
+    "greenPayment": {
+      "hash": "af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a",
+      "successful": true,
+      "ledger": 6317501,
+      "createdAt": "2026-12-18T16:26:00Z"
+    },
+    "issuerClawbackFlag": {
+      "hash": "2e7eea8878bdf6c2fb402167e1b48d28427ebfa261207033cece030b70698d36",
+      "successful": true,
+      "ledger": 6318122,
+      "createdAt": "2026-12-18T17:17:45Z"
+    },
+    "receiverTrustline": {
+      "hash": "b94ef8338a8c496279cef565a1a5e38738716cca5aac2fb4aac9920cdc694df7",
+      "successful": true,
+      "ledger": 6318123,
+      "createdAt": "2026-12-18T17:17:50Z"
+    },
+    "payerTrustline": {
+      "hash": "5556b656171ebbb23179010a31a8c57438f0b4ff88badb8be40d44ff5657dea6",
+      "successful": true,
+      "ledger": 6318124,
+      "createdAt": "2026-12-18T17:17:55Z"
+    },
+    "exchangePaymentWithMemo": {
+      "hash": "ccd29d83feca49633edb9fee94cbc261fa957348384cef24d8a6f4cd4f537474",
+      "successful": true,
+      "ledger": 6318126,
+      "createdAt": "2026-12-18T17:18:05Z"
+    },
+    "usdxPayment": {
+      "hash": "b6dcd20a3a36e1cc9ca5262935833da901ddf347cd3af6e9195e5678088faa79",
+      "successful": true,
+      "ledger": 6318127,
+      "createdAt": "2026-12-18T17:18:10Z"
+    },
+    "accountCreation": {
+      "hash": "aeda75c664d765e271778816c68816e89b60030dc0893d8869d553c92c565cf1",
+      "successful": true,
+      "ledger": 6318128,
+      "createdAt": "2026-12-18T17:18:15Z"
+    }
+  },
+  "explorer": "https://stellar.expert/explorer/testnet/tx/"
+}

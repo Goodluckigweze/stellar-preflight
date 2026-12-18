@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "seed": "node scripts/seed-testnet.mjs",
-    "mcp": "node mcp/server.mjs"
+    "mcp": "node mcp/server.mjs",
+    "proof": "node scripts/proof-testnet.mjs"
   },
   "keywords": [],
   "author": "",

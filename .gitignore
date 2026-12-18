@@ -1,3 +1,7 @@
 node_modules/
 .env
 *.key
+demo-video/frames/
+demo-video/voice/
+demo-video/*.mp4
+demo-video/*-output.txt
