@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stellar Preflight. Check before you sign.</title>
-<meta name="description" content="Read only preflight checks for Stellar payments. Stop fake assets, missing memos and missing trustlines before signing.">
+<title>Stellar Preflight. For agents first.</title>
+<meta name="description" content="Agents first, wallet developers second. Read only preflight checks an agent or wallet runs before signing a Stellar payment. Demo is proof only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,14 +12,17 @@
 <body>
 <header>
   <div class="brand"><span class="mark"></span> STELLAR PREFLIGHT</div>
-  <nav><a href="#demo">Try the demo</a><a href="#integrate">Add it to a wallet or agent</a><a href="https://github.com/Goodluckigweze/stellar-preflight">GitHub</a></nav>
+  <nav><a href="#integrate">For agents and wallets</a><a href="#demo">Proof demo</a><a href="https://github.com/Goodluckigweze/stellar-preflight">GitHub</a></nav>
 </header>
 
 <section class="hero">
-  <p class="eyebrow">STELLAR HACKS: FULL ORBIT</p>
-  <h1>Stellar payments settle in five seconds.<br>Check before you sign.</h1>
-  <p class="sub">Fake USDC issuers, missing exchange memos, missing trustlines, bad copy paste addresses.
-  Preflight reads public Horizon data and stops the payment before your wallet signs it.
+  <p class="eyebrow">STELLAR HACKS: FULL ORBIT. AGENTS FIRST.</p>
+  <h1>Built for agents first.<br>Wallet developers second.</h1>
+  <p class="sub">Stellar payments settle in five seconds and cannot be reversed.
+  Preflight is a check an agent calls before signing, and a function a wallet developer
+  adds inside the send screen. It stops fake USDC issuers, missing exchange memos,
+  missing trustlines and bad copy paste addresses. Humans do not come here to scan
+  an address. The demo below is proof only, not a wallet to adopt.
   No keys. No custody. No send button in the checker.</p>
   <div class="stats">
     <div><b>393</b><span>accounts issue an asset called USDC. One is Circle.</span></div>
@@ -29,10 +32,12 @@
 </section>
 
 <section id="demo" class="panel">
-  <h2>Demo wallet, testnet only</h2>
-  <p class="note">This wallet is generated in your browser and funded free by Friendbot.
+  <h2>Proof demo only, testnet</h2>
+  <p class="note">This is not a wallet for people to use. It is proof the check works.
+  A throwaway testnet wallet is generated in your browser and funded free by Friendbot.
   The secret never leaves this page and is gone on refresh. Preflight runs inside the send screen,
-  exactly where a real wallet would call the SDK. Red blocks signing. Amber needs your confirm.</p>
+  exactly where an agent or a real wallet would call it before signing.
+  Red blocks signing. Amber needs a confirm. Green signs on testnet.</p>
 
   <div class="walletbar">
     <button id="makeWallet">Create testnet wallet</button>
@@ -75,42 +80,18 @@
 </section>
 
 <section id="integrate" class="panel">
-  <h2>Add it where the signing happens</h2>
+  <h2>Agents first, wallets second</h2>
   <p class="note">Nobody should detour to a checker website before sending.
-  Preflight is one small function that runs inside the send screen, or inside an agent,
-  right before signing. Pick your case:</p>
+  An agent calls Preflight before signing. A wallet developer adds the same
+  function inside the send screen. Pick your case:</p>
 
   <div class="tabs" role="tablist" aria-label="Integration options">
-    <button role="tab" id="tab-wallet" aria-controls="panel-wallet" aria-selected="true" data-tab="wallet">I build a wallet</button>
-    <button role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="false" data-tab="agent">I run an agent</button>
+    <button role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="true" data-tab="agent">I run an agent</button>
+    <button role="tab" id="tab-wallet" aria-controls="panel-wallet" aria-selected="false" data-tab="wallet">I build a wallet</button>
     <button role="tab" id="tab-verdict" aria-controls="panel-verdict" aria-selected="false" data-tab="verdict">How the verdict works</button>
   </div>
 
-  <div role="tabpanel" id="panel-wallet" aria-labelledby="tab-wallet" data-panel="wallet">
-    <ol class="steps">
-      <li><b>Copy the engine in.</b> One file, <code>src/engine.js</code>, no dependencies.
-      It only reads public Horizon data. It never sees a secret key and cannot move funds.</li>
-      <li><b>Call it with what the user typed.</b> Destination, asset, issuer, amount, memo.
-      Do this when the user taps Send, before you show the sign prompt.</li>
-      <li><b>Act on the colour.</b> Red: block signing and show the fix.
-      Amber: show the warning and let the user confirm. Green: sign as normal.</li>
-    </ol>
-    <div class="codewrap">
-      <button class="copybtn" data-copy="wallet-code">Copy</button>
-      <pre id="wallet-code">import { checkPayment } from "./src/engine.js";
-
-const r = await checkPayment({
-  destination, assetCode: "USDC", issuer,
-  amount: "100", memo, network: "mainnet", source
-});
-if (r.verdict === "red") blockSigning(r.checks);</pre>
-    </div>
-    <p class="note">Honest limit: there is no global Stellar switch. Each wallet adds this once.
-    We cannot force Freighter or any other wallet to adopt it. The demo wallet above
-    shows exactly how it feels when a wallet does.</p>
-  </div>
-
-  <div role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" data-panel="agent" hidden>
+  <div role="tabpanel" id="panel-agent" aria-labelledby="tab-agent" data-panel="agent">
     <ol class="steps">
       <li><b>Clone the repo.</b> The MCP server is <code>mcp/server.mjs</code>, one tool only.</li>
       <li><b>Add the config below</b> to your agent host, pointing at your clone.</li>
@@ -130,6 +111,30 @@ if (r.verdict === "red") blockSigning(r.checks);</pre>
     </div>
   </div>
 
+  <div role="tabpanel" id="panel-wallet" aria-labelledby="tab-wallet" data-panel="wallet" hidden>
+    <ol class="steps">
+      <li><b>Copy the engine in.</b> One file, <code>src/engine.js</code>, no dependencies.
+      It only reads public Horizon data. It never sees a secret key and cannot move funds.</li>
+      <li><b>Call it with what the user typed.</b> Destination, asset, issuer, amount, memo.
+      Do this when the user taps Send, before you show the sign prompt.</li>
+      <li><b>Act on the colour.</b> Red: block signing and show the fix.
+      Amber: show the warning and let the user confirm. Green: sign as normal.</li>
+    </ol>
+    <div class="codewrap">
+      <button class="copybtn" data-copy="wallet-code">Copy</button>
+      <pre id="wallet-code">import { checkPayment } from "./src/engine.js";
+
+const r = await checkPayment({
+  destination, assetCode: "USDC", issuer,
+  amount: "100", memo, network: "mainnet", source
+});
+if (r.verdict === "red") blockSigning(r.checks);</pre>
+    </div>
+    <p class="note">Honest limit: there is no global Stellar switch. Each wallet adds this once.
+    We cannot force Freighter or any other wallet to adopt it. The proof demo above
+    shows exactly how it feels when a wallet does.</p>
+  </div>
+
   <div role="tabpanel" id="panel-verdict" aria-labelledby="tab-verdict" data-panel="verdict" hidden>
     <ol class="steps">
       <li><b>Red, stop.</b> Fake asset issuer, memo required but empty, no trustline,
@@ -139,12 +144,12 @@ if (r.verdict === "red") blockSigning(r.checks);</pre>
       <li><b>Green, go.</b> Address, issuer, memo, trustline and balance all checked
       against public Horizon data, with the evidence listed.</li>
     </ol>
-    <p class="note">Try it above: tap Exchange, no memo and signing blocks.
-    Type any memo, run preflight again, and it turns green. That is the whole product.</p>
+    <p class="note">Proof demo above: tap Exchange, no memo and signing blocks.
+    Type any memo, run preflight again, and it turns green. An agent gets the same verdict by tool call.</p>
   </div>
 </section>
 
-<footer>Built for Stellar Hacks: Full Orbit. Testnet demo, mainnet check only. Not financial advice.</footer>
+<footer>Built for Stellar Hacks: Full Orbit. Agents first, wallet developers second. Demo is proof only, testnet. Not financial advice.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
 <script type="module" src="app.js"></script>
