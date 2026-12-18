@@ -64,13 +64,20 @@ No backend, no Codespace, nothing to keep awake.
 
 Seeded accounts are in `seed.json`, funded by Friendbot on 2026-12-18:
 issuer, exchange style account, friend without trustline, good receiver, sender.
-The MCP fake USDC case was verified live against testnet Horizon on 2026-12-18
-and returned red with the fake issuer evidence.
+The seed finish ran on 2026-12-18 and every setup transaction landed on testnet:
 
-Honest limit: the first seed run timed out on Horizon submit after funding,
-so the memo required flag, USDX trustlines and the green payment transaction
-are pending a rerun of `npm run seed`. The script is in the repo and resumable
-by design, it creates fresh accounts each run and never writes secret keys.
+- Memo required flag: `05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2`
+- USDX issued: `63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c`
+- Green proof payment, 25 USDX with memo: `af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a`
+
+All five demo presets were then verified live against testnet Horizon:
+exchange deposit without memo red, fake USDC red, real USDC with no trustline red,
+correct payment green, typo address red. The same payment with a memo added
+returns green, so the warning clears when the user fixes the problem.
+
+Honest limit: testnet accounts are throwaway and Friendbot funded. The seed
+script creates fresh accounts each run, retries a lost Horizon response by
+checking the transaction hash before rebuilding, and never writes secret keys.
 
 ## Judging map
 

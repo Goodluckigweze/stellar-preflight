@@ -8,19 +8,47 @@ const PASS = S.Networks.TESTNET;
 const roles = ["issuer", "exchange", "friendNoTrustline", "goodReceiver", "sender"];
 const kp = Object.fromEntries(roles.map(r => [r, S.Keypair.random()]));
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
 async function fund(pub) {
-  const r = await fetch("https://friendbot.stellar.org?addr=" + pub);
-  if (!r.ok) throw new Error("friendbot " + r.status + " for " + pub);
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      const r = await fetch("https://friendbot.stellar.org?addr=" + pub);
+      if (r.ok) return;
+      if (attempt === 5) throw new Error("friendbot " + r.status + " for " + pub);
+    } catch (e) {
+      if (attempt === 5) throw e;
+    }
+    await sleep(3000 * attempt);
+  }
 }
+
 async function submit(source, ops, memo) {
-  const acct = await server.loadAccount(source.publicKey());
-  const b = new S.TransactionBuilder(acct, { fee: S.BASE_FEE, networkPassphrase: PASS });
-  ops.forEach(o => b.addOperation(o));
-  if (memo) b.addMemo(S.Memo.text(memo));
-  const tx = b.setTimeout(60).build();
-  tx.sign(source);
-  const res = await server.submitTransaction(tx);
-  return res.hash;
+  let lastError;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const acct = await server.loadAccount(source.publicKey());
+    const b = new S.TransactionBuilder(acct, { fee: S.BASE_FEE, networkPassphrase: PASS });
+    ops.forEach(o => b.addOperation(o));
+    if (memo) b.addMemo(S.Memo.text(memo));
+    const tx = b.setTimeout(120).build();
+    tx.sign(source);
+    const hash = tx.hash().toString("hex");
+    try {
+      const res = await server.submitTransaction(tx);
+      return res.hash;
+    } catch (e) {
+      lastError = e;
+      // A lost response does not mean a lost transaction. Check the hash
+      // on Horizon before rebuilding, so a retry never double pays.
+      await sleep(4000 * attempt);
+      try {
+        const landed = await server.transactions().transaction(hash).call();
+        if (landed && landed.successful) return hash;
+      } catch { /* not landed yet, rebuild with a fresh sequence */ }
+      console.log("submit retry", attempt, String(e.message || e).slice(0, 120));
+    }
+  }
+  throw lastError;
 }
 
 for (const r of roles) { await fund(kp[r].publicKey()); console.log("funded", r, kp[r].publicKey()); }
@@ -54,7 +82,11 @@ const seed = {
   network: "testnet",
   seededAt: new Date().toISOString(),
   accounts: Object.fromEntries(roles.map(r => [r, kp[r].publicKey()])),
-  assets: { usdxIssuer: kp.issuer.publicKey(), fakeUsdcIssuer: kp.issuer.publicKey() },
+  assets: {
+    usdxIssuer: kp.issuer.publicKey(),
+    fakeUsdcIssuer: kp.issuer.publicKey(),
+    circleTestnetUsdcIssuer: "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  },
   transactions: tx,
   explorer: "https://stellar.expert/explorer/testnet/tx/",
 };
