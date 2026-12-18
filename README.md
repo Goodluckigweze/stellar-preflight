@@ -1,18 +1,25 @@
 # Stellar Preflight
 
-Built for agents first. Wallet developers second. Humans do not come here to scan an address.
+A safety SDK for Stellar wallets. One check inside the send screen, so every
+user of that wallet is warned before signing a bad payment. Agents second,
+same engine over MCP. Live preview below is the proof.
 
 Stellar payments settle in about five seconds and cannot be reversed.
-Preflight is a check an agent calls before signing, and a function a wallet
-developer adds inside the send screen. It reads public Horizon data and stops
-a bad payment before signing: fake asset issuer, missing exchange memo,
-missing trustline, bad copy paste address.
+Preflight is a small read only SDK a wallet developer adds once, inside the
+send screen their users already trust. From that moment, every person using
+that wallet gets warned before signing: fake USDC issuer, missing exchange
+memo, missing trustline, bad copy paste address. Nobody detours to a checker
+website. The warning appears where the money is, in the wallet they already use.
 
-The demo wallet on the live page is proof only. It is not a wallet for people
-to adopt, and this is not a standalone checker website. It exists so judges
-and developers can see the exact check an agent or wallet would run.
+Agents on Stellar get the same engine as an MCP tool, so an agent stops
+itself before signing too. That is the second angle, not the headline:
+humans hold most Stellar money, and humans live inside wallets.
 
-Live proof demo: https://goodluckigweze.github.io/stellar-preflight/
+Live preview, feel it inside a wallet: https://goodluckigweze.github.io/stellar-preflight/
+
+The preview wallet is not a product to adopt. It exists so judges, developers
+and users can tap the seeded cases and feel exactly what their wallet would
+show after a developer adds the SDK: red blocks signing, amber warns, green signs.
 
 ## The problem
 
@@ -25,26 +32,30 @@ Stellar has failure modes other chains do not:
 - One wrong character in a copied address sends money to a stranger, finally, in five seconds.
 
 A standalone checker website is weak, nobody will detour to scan an address.
-So Preflight is made for agents first, then wallet developers. The check has
-to run inside the flow that is about to sign, not on a separate website.
+So Preflight goes where the signing happens. Wallet developers first, because
+one integration protects every user of that wallet at once. Agents second,
+because agents sign payments too and need the same guard. The check has to
+run inside the flow that is about to sign, not on a separate website.
 
 ## Who it is for, in order
 
-1. Agents, first. MCP tool `check_payment` over stdio. An agent that pays on
+1. Wallet developers, first. One SDK function, `checkPayment`, called inside
+   the wallet send screen before the sign prompt. Copy in one file, call it
+   with what the user typed, act on the colour. Every user who installed that
+   wallet then gets the warning automatically, no extra app, no website visit,
+   no trust in a server: checks run locally against public Horizon data.
+   Honest limit: there is no global Stellar switch and users cannot bolt this
+   onto Freighter themselves. Each wallet integrates once. But one developer
+   decision protects their whole user base at once, which is why this is the
+   main angle.
+2. Agents, second. MCP tool `check_payment` over stdio. An agent that pays on
    Stellar calls it before signing. Red means stop and report the fix.
-   Amber means warn. Green means sign. No human detour, no website visit.
-2. Wallet developers, second. One SDK function, `checkPayment`, called inside
-   the wallet send screen before the sign prompt. There is no global Stellar
-   switch, each wallet integrates once. Freighter and others can adopt it
-   without trusting a server, the checks run locally against Horizon.
-3. Demo wallet, proof only. A testnet wallet generated in your browser and
-   funded by Friendbot, so you can tap the seeded cases and watch red block
-   signing. It is evidence the engine works, not a product for humans.
-
-## Add it to an agent
-
-Add `mcp/server.mjs` to the MCP config and set one rule for the agent:
-call `check_payment` before signing any Stellar payment, red means stop.
+   Amber means warn. Green means sign. Same engine, same verdicts, no human
+   detour. Agent owners can add this today without waiting for a wallet.
+3. Live preview, proof. A testnet wallet generated in your browser and funded
+   by Friendbot, so anyone can tap the seeded cases and watch red block
+   signing. It is evidence the SDK works inside a send screen, not a wallet
+   for people to adopt.
 
 ## Add it to a wallet, three steps
 
@@ -65,9 +76,20 @@ const r = await checkPayment({
 if (r.verdict === "red") blockSigning(r.checks);
 ```
 
-Honest limit: there is no global Stellar switch. Each wallet adds this once.
-Nobody can force Freighter or any other wallet to adopt it. That is why agents
-come first: an agent owner can add the MCP tool today, no wallet permission needed.
+That is the whole integration. No popup aggregator, no redirect, no new
+screen for users to learn. The verdict renders inside the wallet's own send
+screen, in the wallet's own style, and appears for anyone who installed and
+uses that wallet.
+
+Honest limit: there is no global Stellar switch. Each wallet adds this once,
+and nobody can force Freighter or any other wallet to adopt it. Users cannot
+add it themselves. The agent MCP tool is the second angle partly for that
+reason: an agent owner can add the guard today, no wallet permission needed.
+
+## Add it to an agent
+
+Add `mcp/server.mjs` to the MCP config and set one rule for the agent:
+call `check_payment` before signing any Stellar payment, red means stop.
 
 ## What it checks
 
@@ -85,7 +107,7 @@ Every check returns evidence and the exact fix. Verdict is green, amber or red.
 ## Trust model
 
 Read only. Public data. Open source. The checker never sees a secret key,
-cannot move funds, and has no send button. The demo wallet secret is generated
+cannot move funds, and has no send button. The preview wallet secret is generated
 in the browser, kept in memory only, and gone on refresh. Testnet only.
 
 ## Run it
@@ -121,10 +143,11 @@ checking the transaction hash before rebuilding, and never writes secret keys.
 
 ## Judging map
 
-- Working product: MCP tool verified live, SDK function, seeded proof demo, tests green.
-- Innovation: preflight inside the signing flow, agents first, Stellar specific checks.
-- Market fit: payment agents on Stellar first, wallet developers second. Humans benefit
-  inside their own wallet or through their agent, never by visiting a checker site.
+- Working product: wallet SDK function verified live, agent MCP tool, seeded live preview, tests green.
+- Innovation: preflight inside the wallet signing flow, one integration protecting every user of that wallet, same engine for agents, Stellar specific checks.
+- Market fit: Stellar wallet developers first, because their users are where the
+  money and the mistakes are. Payment agents second. Humans benefit inside
+  their own wallet, never by visiting a checker site.
 - Code quality: one dependency free engine, mocked tests, honest limits stated.
 
 ## Decisions and tradeoffs
