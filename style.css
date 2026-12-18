@@ -1,0 +1,42 @@
+/* Palette: warm paper, ink, signal yellow. Sources: Color Hunt, Huemint.
+   Motion: Animista easing. Type: Archivo + IBM Plex Mono. No neon, no slant. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:#f6f1e7;color:#141310;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:3px solid #141310;flex-wrap:wrap;gap:10px}
+.brand{font-weight:900;letter-spacing:.08em}
+.mark{display:inline-block;width:14px;height:14px;background:#f5c518;border:3px solid #141310;border-radius:50%;vertical-align:-2px;margin-right:6px}
+nav a{color:#141310;font-weight:700;margin-left:18px;text-decoration:none;border-bottom:3px solid #f5c518}
+.hero{padding:56px 5vw 30px;max-width:1100px}
+.eyebrow{font-weight:900;letter-spacing:.18em;background:#141310;color:#f5c518;display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:18px 0;font-weight:900}
+.sub{font-size:19px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:30px}
+.stats div{background:#fffdf6;border:3px solid #141310;border-radius:16px;padding:18px;box-shadow:6px 6px 0 #141310}
+.stats b{font-size:36px;display:block}
+.panel{margin:28px 5vw;background:#fffdf6;border:3px solid #141310;border-radius:20px;padding:28px;box-shadow:8px 8px 0 #141310;max-width:1100px}
+h2{font-size:30px;margin-top:0}
+.note{color:#4a463c}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;word-break:break-all}
+.walletbar,.presets,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+button{font:inherit;font-weight:700;padding:11px 18px;border:3px solid #141310;border-radius:999px;background:#fff;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:#f5c518}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{font-weight:700;font-size:14px}
+input,select{width:100%;margin-top:6px;padding:12px;border:2px solid #141310;border-radius:12px;font:inherit;background:#fff}
+.result{margin-top:18px;padding:18px;border-radius:16px;border:3px solid #141310;font-weight:900;font-size:20px}
+.result.idle{background:#eee7d6}
+.result.green{background:#c9f2d4}
+.result.amber{background:#ffe9a8}
+.result.red{background:#ffc9c2}
+#checks{list-style:none;padding:0}
+#checks li{border:2px solid #141310;border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+#checks .tag{font-weight:900;letter-spacing:.08em;font-size:12px;padding:3px 9px;border-radius:999px;border:2px solid #141310;margin-right:8px}
+.tag.pass{background:#c9f2d4}.tag.warn{background:#ffe9a8}.tag.fail{background:#ffc9c2}
+#checks p{margin:8px 0 0;color:#33302a}
+#checks .fix{font-weight:700}
+pre{background:#141310;color:#f6f1e7;padding:18px;border-radius:14px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:13px}
+code{font-family:"IBM Plex Mono",monospace;background:#eee7d6;padding:2px 6px;border-radius:6px}
+footer{padding:30px 5vw 50px;color:#4a463c}
+@media(max-width:640px){.panel{margin:18px 4vw;padding:20px}nav a{margin-left:10px}}

@@ -1,0 +1,22 @@
+{
+  "name": "stellar-preflight",
+  "version": "1.0.0",
+  "description": "Preflight checks for Stellar payments. Stop fake assets, missing memos and missing trustlines before signing.",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "seed": "node scripts/seed-testnet.mjs",
+    "mcp": "node mcp/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "exports": "."
+}

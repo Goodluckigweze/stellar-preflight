@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Preflight. Check before you sign.</title>
+<meta name="description" content="Read only preflight checks for Stellar payments. Stop fake assets, missing memos and missing trustlines before signing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span> STELLAR PREFLIGHT</div>
+  <nav><a href="#demo">Demo wallet</a><a href="#agents">Agents</a><a href="#sdk">SDK</a><a href="https://github.com/Goodluckigweze/stellar-preflight">GitHub</a></nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">STELLAR HACKS: FULL ORBIT</p>
+  <h1>Stellar payments settle in five seconds.<br>Check before you sign.</h1>
+  <p class="sub">Fake USDC issuers, missing exchange memos, missing trustlines, bad copy paste addresses.
+  Preflight reads public Horizon data and stops the payment before your wallet signs it.
+  No keys. No custody. No send button in the checker.</p>
+  <div class="stats">
+    <div><b>393</b><span>accounts issue an asset called USDC. One is Circle.</span></div>
+    <div><b>10,994</b><span>accounts bought impersonator tickers in August data.</span></div>
+    <div><b>~5s</b><span>to finality. No reverse button after signing.</span></div>
+  </div>
+</section>
+
+<section id="demo" class="panel">
+  <h2>Demo wallet, testnet only</h2>
+  <p class="note">This wallet is generated in your browser and funded free by Friendbot.
+  The secret never leaves this page and is gone on refresh. Preflight runs inside the send screen,
+  exactly where a real wallet would call the SDK. Red blocks signing. Amber needs your confirm.</p>
+
+  <div class="walletbar">
+    <button id="makeWallet">Create testnet wallet</button>
+    <span id="walletInfo" class="mono">No wallet yet.</span>
+  </div>
+
+  <div class="presets">
+    <span>Try a seeded case:</span>
+    <button data-preset="memo">Exchange, no memo</button>
+    <button data-preset="fake">Fake USDC</button>
+    <button data-preset="trustline">No trustline</button>
+    <button data-preset="green">Correct payment</button>
+    <button data-preset="typo">Typo address</button>
+  </div>
+
+  <div class="grid">
+    <label>Destination address<input id="dest" class="mono" placeholder="G..."></label>
+    <label>Asset
+      <select id="asset">
+        <option value="XLM">XLM native</option>
+        <option value="USDC">USDC</option>
+        <option value="USDX">USDX demo asset</option>
+      </select>
+    </label>
+    <label>Issuer<input id="issuer" class="mono" placeholder="Only for issued assets"></label>
+    <label>Amount<input id="amount" type="number" step="any" value="10"></label>
+    <label>Memo<input id="memo" placeholder="Exchange deposit memo"></label>
+    <label>Network
+      <select id="network"><option value="testnet">Testnet</option><option value="mainnet">Mainnet, check only</option></select>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button id="check" class="primary">Run preflight</button>
+    <button id="send" disabled>Sign and send on testnet</button>
+  </div>
+  <div id="result" class="result idle">Run preflight to see the verdict.</div>
+  <ul id="checks"></ul>
+  <p id="txout" class="mono"></p>
+</section>
+
+<section id="agents" class="panel">
+  <h2>For agents</h2>
+  <p>An agent should never sign first and ask later. The MCP server exposes one tool,
+  <code>check_payment</code>. Red means stop. The same engine powers this page, the MCP tool and the SDK.</p>
+  <pre>{
+  "mcpServers": {
+    "stellar-preflight": {
+      "command": "node",
+      "args": ["mcp/server.mjs"]
+    }
+  }
+}</pre>
+</section>
+
+<section id="sdk" class="panel">
+  <h2>For wallets</h2>
+  <p>One function in the send flow. No global Stellar switch exists, each wallet integrates once.</p>
+  <pre>import { checkPayment } from "stellar-preflight";
+
+const r = await checkPayment({
+  destination, assetCode: "USDC", issuer,
+  amount: "100", memo, network: "mainnet", source
+});
+if (r.verdict === "red") blockSigning(r.checks);</pre>
+  <p class="note">Trust model: read only, public data, open source. The checker cannot move funds,
+  never sees a secret key, and shows the evidence behind every verdict.</p>
+</section>
+
+<footer>Built for Stellar Hacks: Full Orbit. Testnet demo, mainnet check only. Not financial advice.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
