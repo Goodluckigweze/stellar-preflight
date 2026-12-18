@@ -24,7 +24,7 @@
 </header>
 
 <section class="hero">
-  <p class="eyebrow">STELLAR HACKS: FULL ORBIT. WALLET SDK FIRST.</p>
+  <p class="eyebrow">READ ONLY. NO KEYS. NO CUSTODY.</p>
   <h1>One safety check inside every Stellar wallet send screen.</h1>
   <p class="sub">Stellar payments settle in five seconds and cannot be reversed.
   Preflight is a small read only SDK a wallet developer adds once, inside the
@@ -40,8 +40,8 @@
     <a class="btn" href="#integrate">Add it to a wallet</a>
     <a class="btn ghost" href="https://github.com/Goodluckigweze/stellar-preflight">View the code</a>
   </div>
-  <div class="judge" aria-label="Judge five minute path">
-    <b>Judge path, five minutes</b>
+  <div class="quicktry" aria-label="Quick try">
+    <b>Quick try</b>
     <ol>
       <li>Tap <b>Exchange, no memo</b> below. Signing blocks, red.</li>
       <li>Type any memo, run preflight again. It turns green.</li>
@@ -133,10 +133,10 @@
 
 <section id="integrate" class="panel">
   <h2>Add it once. Every wallet user is protected.</h2>
-  <p class="note">The main angle is simple. A wallet developer copies in one file,
+  <p class="note">A wallet developer copies in one file,
   calls one function when the user taps Send, and acts on the colour.
   Every user of that wallet then gets the warning inside the wallet they
-  already use. Agents are the second angle: the same engine as an MCP tool,
+  already use. Agents use the same engine as an MCP tool,
   called before an agent signs. Pick your case:</p>
 
   <div class="tabs" role="tablist" aria-label="Integration options">
@@ -188,6 +188,10 @@ if (r.verdict === "red") blockSigning(r.checks);</pre>
   }
 }</pre>
     </div>
+    <p class="note">That config runs the tool on your own machine and talks to it over
+    stdio, short for standard input and standard output. It is not a spelling
+    error and there is no server to host. The agent sends a payment to check
+    and reads back red, amber or green before it signs.</p>
   </div>
 
   <div role="tabpanel" id="panel-verdict" aria-labelledby="tab-verdict" data-panel="verdict" hidden>
@@ -204,7 +208,7 @@ if (r.verdict === "red") blockSigning(r.checks);</pre>
   </div>
 </section>
 
-<footer>Built for Stellar Hacks: Full Orbit. Wallet SDK first, agents second, live preview as proof. Testnet preview. Not financial advice.</footer>
+<footer>Wallet SDK first, agents second, live preview as proof. Testnet preview. Not financial advice.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/12.3.0/stellar-sdk.min.js"></script>
 <script type="module" src="app.js"></script>

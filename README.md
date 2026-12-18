@@ -17,12 +17,12 @@ memo, missing trustline, bad copy paste address. Nobody detours to a checker
 website. The warning appears where the money is, in the wallet they already use.
 
 Agents on Stellar get the same engine as an MCP tool, so an agent stops
-itself before signing too. That is the second angle, not the headline:
-humans hold most Stellar money, and humans live inside wallets.
+itself before signing too. Humans hold most Stellar money,
+and humans live inside wallets.
 
 Live preview, feel it inside a wallet: https://goodluckigweze.github.io/stellar-preflight/
 
-The preview wallet is not a product to adopt. It exists so judges, developers
+The preview wallet is not a product to adopt. It exists so developers
 and users can tap the seeded cases and feel exactly what their wallet would
 show after a developer adds the SDK: red blocks signing, amber warns, green signs.
 
@@ -51,12 +51,16 @@ run inside the flow that is about to sign, not on a separate website.
    no trust in a server: checks run locally against public Horizon data.
    Honest limit: there is no global Stellar switch and users cannot bolt this
    onto Freighter themselves. Each wallet integrates once. But one developer
-   decision protects their whole user base at once, which is why this is the
-   main angle.
-2. Agents, second. MCP tool `check_payment` over stdio. An agent that pays on
-   Stellar calls it before signing. Red means stop and report the fix.
-   Amber means warn. Green means sign. Same engine, same verdicts, no human
-   detour. Agent owners can add this today without waiting for a wallet.
+   decision protects their whole user base at once.
+2. Agents, second. MCP tool `check_payment`. An agent that pays on Stellar
+   calls it before signing. Red means stop and report the fix. Amber means
+   warn. Green means sign. Same engine, same verdicts. Agent owners can add
+   this today without waiting for a wallet.
+   The tool runs over stdio. That is not a spelling error. Stdio is short
+   for standard input and standard output, the plain local channel programs
+   use to talk to each other on the same machine. The agent host starts the
+   tool, sends it a payment to check, and reads the verdict back. No server
+   to host, no port to open, no account to create.
 3. Live preview, proof. A testnet wallet generated in your browser and funded
    by Friendbot, so anyone can tap the seeded cases and watch red block
    signing. It is evidence the SDK works inside a send screen, not a wallet
@@ -88,13 +92,15 @@ uses that wallet.
 
 Honest limit: there is no global Stellar switch. Each wallet adds this once,
 and nobody can force Freighter or any other wallet to adopt it. Users cannot
-add it themselves. The agent MCP tool is the second angle partly for that
-reason: an agent owner can add the guard today, no wallet permission needed.
+add it themselves. An agent owner can add the guard today,
+no wallet permission needed.
 
 ## Add it to an agent
 
 Add `mcp/server.mjs` to the MCP config and set one rule for the agent:
 call `check_payment` before signing any Stellar payment, red means stop.
+The config starts the tool locally and talks to it over stdio, standard
+input and output. Nothing is hosted and no keys are shared with it.
 
 ## What it checks
 
@@ -119,7 +125,7 @@ in the browser, kept in memory only, and gone on refresh. Testnet only.
 
 ```bash
 npm test          # engine tests, mocked Horizon
-npm run mcp       # MCP server on stdio
+npm run mcp       # MCP tool, talks over stdio (standard input and output)
 npm run seed      # seed fresh testnet cases, writes seed.json
 npm run proof     # expanded proof run, writes proof.json
 node scripts/demo-wallet-sdk.mjs  # copied wallet code, running
@@ -172,24 +178,6 @@ Honest limit: testnet accounts are throwaway and Friendbot funded. The seed
 script creates fresh accounts each run, retries a lost Horizon response by
 checking the transaction hash before rebuilding, and never writes secret keys.
 
-## Judge path, five minutes
-
-1. Open the live preview and tap Exchange, no memo. Signing blocks, red.
-2. Type any memo and run preflight again. It turns green.
-3. Tap Fake USDC, No trustline and Typo address. Each stops before signing,
-   with the exact fix named.
-4. Read the wallet snippet below. One file, one function, three colours.
-5. Check the testnet transaction hashes in the proof section.
-
-## Judging map
-
-| Criterion | Points | Where to see it |
-| --- | --- | --- |
-| Working product | 30 | Live preview with seeded testnet cases, wallet SDK verified live 7 of 7, agent MCP tool verified by command line, tests 6 of 6 |
-| Innovation | 25 | Preflight inside the wallet signing flow, one integration protecting every user of that wallet, same engine for agents, Stellar specific checks |
-| Market fit | 25 | Stellar wallet developers first, because their users are where the money and the mistakes are. Payment agents second. Humans benefit inside their own wallet, never by visiting a checker site |
-| Code quality | 20 | One dependency free engine, mocked tests, honest limits stated, read only trust model |
-
 ## Decisions and tradeoffs
 
 - Classic Stellar transactions, not a Soroban contract. The pain is at signing time,
@@ -200,6 +188,3 @@ checking the transaction hash before rebuilding, and never writes secret keys.
 - Failure mode chosen: if Horizon is unreachable the verdict is amber with a retry fix,
   never a silent green.
 
-Built for Stellar Hacks: Full Orbit, deadline 29 Dec 2026.
-Design sources: hackathon design system, Color Hunt and Huemint palette,
-Archivo and IBM Plex Mono type, Animista easing, Laws of UX hierarchy.

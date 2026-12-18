@@ -52,9 +52,9 @@ footer{padding:30px 5vw 50px;color:#4a463c}
 .btn{display:inline-block;padding:13px 22px;border:3px solid #141310;border-radius:999px;background:#fff;color:#141310;font-weight:900;text-decoration:none;box-shadow:5px 5px 0 #141310;transition:transform .15s cubic-bezier(.22,1,.36,1),box-shadow .15s cubic-bezier(.22,1,.36,1)}
 .btn:hover{transform:translateY(-2px);box-shadow:7px 7px 0 #141310}
 .btn.primary{background:#f5c518}.btn.ghost{background:transparent;box-shadow:none}
-.judge{margin-top:26px;background:#141310;color:#f6f1e7;border-radius:18px;padding:20px 22px;max-width:760px}
-.judge b{letter-spacing:.04em}.judge ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px}
-.judge li b{color:#f5c518}
+.quicktry{margin-top:26px;background:#141310;color:#f6f1e7;border-radius:18px;padding:20px 22px;max-width:760px}
+.quicktry b{letter-spacing:.04em}.quicktry ol{margin:12px 0 0;padding-left:22px;display:grid;gap:8px}
+.quicktry li b{color:#f5c518}
 .hashes{list-style:none;padding:0;display:grid;gap:12px}
 .hashes li{border:2px solid #141310;border-radius:14px;padding:14px 16px;background:#fff}
 .hashes span{display:block;font-weight:900;margin-bottom:6px}
