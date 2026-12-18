@@ -1,23 +1,56 @@
 {
-  "name": "stellar-preflight",
-  "version": "1.0.0",
-  "description": "Preflight checks for Stellar payments. Stop fake assets, missing memos and missing trustlines before signing.",
-  "main": "index.js",
-  "directories": {
-    "test": "test"
+  "author": "Goodluck Igweze",
+  "bin": {
+    "stellar-preflight-mcp": "mcp/server.mjs"
   },
-  "scripts": {
-    "test": "node --test",
-    "seed": "node scripts/seed-testnet.mjs",
-    "mcp": "node mcp/server.mjs",
-    "proof": "node scripts/proof-testnet.mjs"
+  "bugs": {
+    "url": "https://github.com/Goodluckigweze/stellar-preflight/issues"
   },
-  "keywords": [],
-  "author": "",
-  "license": "MIT",
-  "type": "module",
-  "dependencies": {
+  "description": "Safety SDK for Stellar wallets. Developers add one check inside the send screen so every user is warned before signing a bad payment. Same engine for agents over MCP.",
+  "devDependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
   },
-  "exports": "."
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./engine": "./src/engine.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src/engine.js",
+    "mcp/server.mjs",
+    "README.md"
+  ],
+  "homepage": "https://goodluckigweze.github.io/stellar-preflight/",
+  "keywords": [
+    "stellar",
+    "xlm",
+    "wallet-sdk",
+    "stellar-wallet",
+    "payments",
+    "mcp",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "name": "@goodluckigweze/stellar-preflight",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Goodluckigweze/stellar-preflight.git"
+  },
+  "scripts": {
+    "mcp": "node mcp/server.mjs",
+    "proof": "node scripts/proof-testnet.mjs",
+    "seed": "node scripts/seed-testnet.mjs",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0"
 }

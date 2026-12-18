@@ -66,6 +66,29 @@ run inside the flow that is about to sign, not on a separate website.
    signing. It is evidence the SDK works inside a send screen, not a wallet
    for people to adopt.
 
+## Install the package
+
+Published on GitHub Packages as `@goodluckigweze/stellar-preflight`.
+Point the scope at GitHub Packages once, in your project `.npmrc`:
+
+```text
+@goodluckigweze:registry=https://npm.pkg.github.com
+```
+
+Then install and import it:
+
+```bash
+npm install @goodluckigweze/stellar-preflight
+```
+
+```js
+import { checkPayment } from "@goodluckigweze/stellar-preflight";
+```
+
+The package has no runtime dependencies. It ships the check engine and
+the MCP server, which also runs as the `stellar-preflight-mcp` command.
+Copying `src/engine.js` into a wallet works just as well, see below.
+
 ## Add it to a wallet, three steps
 
 1. Copy `src/engine.js` in. One file, no dependencies, read only.

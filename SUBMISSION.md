@@ -25,6 +25,7 @@ No keys. No custody. The checker only reads public Horizon data and cannot move 
 - Wallet SDK: one dependency free engine file, one checkPayment function, verified live against Stellar testnet on seven seeded cases.
 - Agent tool: MCP server with one check_payment tool, verified by command line. Missing memo returns red with a stop verdict.
 - Live preview: static GitHub Pages page, throwaway testnet wallet funded by Friendbot, five seeded cases, red blocks signing in the send screen.
+- Package: published on GitHub Packages as @goodluckigweze/stellar-preflight, no runtime dependencies, MCP server included as a command.
 - Tests: engine tests 6 of 6 green with mocked Horizon.
 
 ## Proof
@@ -39,7 +40,8 @@ Agent proof is named and runnable: node scripts/demo-agent.mjs runs the
 Stellar Preflight Demo Agent, a Node MCP client that stops itself on red.
 Wallet code proof: node scripts/demo-wallet-sdk.mjs.
 
-Demo video plan and criteria are in DEMO_VIDEO.md.
+Demo video: 71.5 seconds, live preview cases, copied wallet code running,
+and the named demo agent stopping itself on red, with voiceover.
 
 ## Honest limits
 
@@ -49,3 +51,5 @@ There is no global Stellar switch. Each wallet integrates once, and users cannot
 
 - Live preview: https://goodluckigweze.github.io/stellar-preflight/
 - Repository: https://github.com/Goodluckigweze/stellar-preflight
+- Package: https://github.com/Goodluckigweze/stellar-preflight/pkgs/npm/stellar-preflight
+- Demo video file to upload: demo-video/stellar-preflight-demo.mp4
