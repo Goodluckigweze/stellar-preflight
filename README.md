@@ -1,5 +1,10 @@
 # Stellar Preflight
 
+![Live preview](https://img.shields.io/badge/live%20preview-GitHub%20Pages-f5c518)
+![Tests](https://img.shields.io/badge/engine%20tests-6%20of%206-2e7d32)
+![Network](https://img.shields.io/badge/proof-Stellar%20testnet-141310)
+![Custody](https://img.shields.io/badge/custody-none%2C%20read%20only-141310)
+
 A safety SDK for Stellar wallets. One check inside the send screen, so every
 user of that wallet is warned before signing a bad payment. Agents second,
 same engine over MCP. Live preview below is the proof.
@@ -141,14 +146,23 @@ Honest limit: testnet accounts are throwaway and Friendbot funded. The seed
 script creates fresh accounts each run, retries a lost Horizon response by
 checking the transaction hash before rebuilding, and never writes secret keys.
 
+## Judge path, five minutes
+
+1. Open the live preview and tap Exchange, no memo. Signing blocks, red.
+2. Type any memo and run preflight again. It turns green.
+3. Tap Fake USDC, No trustline and Typo address. Each stops before signing,
+   with the exact fix named.
+4. Read the wallet snippet below. One file, one function, three colours.
+5. Check the testnet transaction hashes in the proof section.
+
 ## Judging map
 
-- Working product: wallet SDK function verified live, agent MCP tool, seeded live preview, tests green.
-- Innovation: preflight inside the wallet signing flow, one integration protecting every user of that wallet, same engine for agents, Stellar specific checks.
-- Market fit: Stellar wallet developers first, because their users are where the
-  money and the mistakes are. Payment agents second. Humans benefit inside
-  their own wallet, never by visiting a checker site.
-- Code quality: one dependency free engine, mocked tests, honest limits stated.
+| Criterion | Points | Where to see it |
+| --- | --- | --- |
+| Working product | 30 | Live preview with seeded testnet cases, wallet SDK verified live 7 of 7, agent MCP tool verified by command line, tests 6 of 6 |
+| Innovation | 25 | Preflight inside the wallet signing flow, one integration protecting every user of that wallet, same engine for agents, Stellar specific checks |
+| Market fit | 25 | Stellar wallet developers first, because their users are where the money and the mistakes are. Payment agents second. Humans benefit inside their own wallet, never by visiting a checker site |
+| Code quality | 20 | One dependency free engine, mocked tests, honest limits stated, read only trust model |
 
 ## Decisions and tradeoffs
 

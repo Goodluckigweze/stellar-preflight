@@ -7,6 +7,14 @@
 <meta name="description" content="A read only safety SDK Stellar wallet developers add inside the send screen, so every user gets warned before signing a bad payment. Same engine for agents over MCP. Live preview proves it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta property="og:title" content="Stellar Preflight. A safety SDK for Stellar wallets.">
+<meta property="og:description" content="One read only check inside the wallet send screen. Every user warned before signing a bad Stellar payment. Same engine for agents over MCP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goodluckigweze.github.io/stellar-preflight/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stellar Preflight. A safety SDK for Stellar wallets.">
+<meta name="twitter:description" content="Fake USDC, missing memo, missing trustline, bad address. Warned inside the wallet, before signing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23f5c518' stroke='%23141310' stroke-width='6'/%3E%3Cpath d='M20 33l8 8 16-18' fill='none' stroke='%23141310' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,6 +35,20 @@
   Agents on Stellar get the same engine over MCP, so an agent stops itself
   before signing too. The live preview below shows exactly how it feels
   inside a wallet. No keys. No custody. The checker cannot move funds.</p>
+  <div class="cta">
+    <a class="btn primary" href="#demo">Try the live preview</a>
+    <a class="btn" href="#integrate">Add it to a wallet</a>
+    <a class="btn ghost" href="https://github.com/Goodluckigweze/stellar-preflight">View the code</a>
+  </div>
+  <div class="judge" aria-label="Judge five minute path">
+    <b>Judge path, five minutes</b>
+    <ol>
+      <li>Tap <b>Exchange, no memo</b> below. Signing blocks, red.</li>
+      <li>Type any memo, run preflight again. It turns green.</li>
+      <li>Tap <b>Fake USDC</b> and <b>Typo address</b>. Both stop before signing.</li>
+      <li>Copy the wallet snippet. One file, one function, three colours.</li>
+    </ol>
+  </div>
   <div class="stats">
     <div><b>393</b><span>accounts issue an asset called USDC. One is Circle.</span></div>
     <div><b>10,994</b><span>accounts bought impersonator tickers in August data.</span></div>
@@ -81,6 +103,19 @@
   <div id="result" class="result idle">Run preflight to see the verdict.</div>
   <ul id="checks"></ul>
   <p id="txout" class="mono"></p>
+</section>
+
+<section class="panel proof" aria-label="Testnet proof">
+  <h2>Proof on Stellar testnet</h2>
+  <p class="note">Not a mockup. These setup transactions landed on testnet on 18 Dec 2026.
+  The seeded cases above read the same accounts live from Horizon.</p>
+  <ul class="hashes">
+    <li><span>Memo required flag</span><code>05f7f70d67f1119bde6fcb41b2bf1a35d437ae2a5ffc6b5f59f62c96b1c0fbc2</code></li>
+    <li><span>USDX issued</span><code>63ed766fe184fcebea8ba4e13e448e50bfe4b178d39c7b47968d370764b3367c</code></li>
+    <li><span>Green proof payment, 25 USDX with memo</span><code>af0bc1137f4cb9e79663b15454a339710613e3808ce4e99b6223710fa4d8663a</code></li>
+  </ul>
+  <p class="note">Engine tests 6 of 6 green. Wallet SDK verified live 7 of 7 seeded cases.
+  Agent MCP tool verified by command line: missing memo returns red, stop, do not sign.</p>
 </section>
 
 <section id="integrate" class="panel">
