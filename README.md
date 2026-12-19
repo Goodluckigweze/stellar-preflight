@@ -68,22 +68,28 @@ run inside the flow that is about to sign, not on a separate website.
 
 ## Install the package
 
-Published on GitHub Packages as `@goodluckigweze/stellar-preflight`.
-Point the scope at GitHub Packages once, in your project `.npmrc`:
-
-```text
-@goodluckigweze:registry=https://npm.pkg.github.com
-```
-
-Then install and import it:
+No token needed. Install straight from the public repo:
 
 ```bash
-npm install @goodluckigweze/stellar-preflight
+npm install github:Goodluckigweze/stellar-preflight
 ```
+
+Then import it:
 
 ```js
 import { checkPayment } from "@goodluckigweze/stellar-preflight";
 ```
+
+Also published on GitHub Packages as `@goodluckigweze/stellar-preflight`.
+GitHub Packages asks for a token even for public packages, so that route
+needs two lines in your project `.npmrc`, with your own GitHub token:
+
+```text
+@goodluckigweze:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
+
+Then `npm install @goodluckigweze/stellar-preflight` works the same.
 
 The package has no runtime dependencies. It ships the check engine and
 the MCP server, which also runs as the `stellar-preflight-mcp` command.
