@@ -10,15 +10,16 @@ const tool = {
   inputSchema: {
     type: "object",
     properties: {
-      destination: { type: "string", description: "Destination G... or M... address" },
-      assetCode: { type: "string", description: "XLM, USDC, or other asset code" },
-      issuer: { type: "string", description: "Issuer address for issued assets" },
-      amount: { type: "string" },
-      memo: { type: "string" },
+      destination: { type: "string", maxLength: 128, description: "Destination G... or M... address" },
+      assetCode: { type: "string", maxLength: 12, description: "XLM, USDC, or other asset code" },
+      issuer: { type: "string", maxLength: 128, description: "Issuer address for issued assets" },
+      amount: { type: "string", maxLength: 64 },
+      memo: { type: "string", maxLength: 256 },
       network: { type: "string", enum: ["testnet", "mainnet"] },
-      source: { type: "string", description: "Sender address, optional" },
+      source: { type: "string", maxLength: 128, description: "Sender address, optional" },
     },
     required: ["destination", "amount"],
+    additionalProperties: false,
   },
 };
 

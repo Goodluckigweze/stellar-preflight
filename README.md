@@ -4,6 +4,7 @@
 ![Tests](https://img.shields.io/badge/engine%20tests-6%20of%206-2e7d32)
 ![Network](https://img.shields.io/badge/proof-Stellar%20testnet-141310)
 ![Custody](https://img.shields.io/badge/custody-none%2C%20read%20only-141310)
+[![M8ven Score](https://m8ven.ai/badge/mcp/goodluckigweze-stellar-preflight-ahqe24?v=c411ece1bd74002430614e94b285a809)](https://m8ven.ai/mcp/goodluckigweze-stellar-preflight-ahqe24?s=readme)
 
 A safety SDK for Stellar wallets. One check inside the send screen, so every
 user of that wallet is warned before signing a bad payment. Agents second,
