@@ -69,3 +69,5 @@ test("red: unfunded destination for issued asset, amber for 1+ XLM create", asyn
   const a = await checkPayment({ destination: GOOD, assetCode: "XLM", amount: 5 }, horizon({}));
   assert.equal(a.verdict, "amber");
 });
+
+// MCP tool check_payment wraps checkPayment.

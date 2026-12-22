@@ -7,6 +7,7 @@ import { checkPayment } from "../src/engine.js";
 const tool = {
   name: "check_payment",
   description: "Preflight a Stellar payment before signing. Checks address checksum, fake asset issuer, memo required, trustline, reserve and sender balance using public Horizon data. Returns verdict green, amber or red with evidence. Never sign on red.",
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
   inputSchema: {
     type: "object",
     properties: {
