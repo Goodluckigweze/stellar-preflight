@@ -218,3 +218,5 @@ checking the transaction hash before rebuilding, and never writes secret keys.
 - Failure mode chosen: if Horizon is unreachable the verdict is amber with a retry fix,
   never a silent green.
 
+
+MCP safety: check_payment is read only, non destructive, idempotent, bounded inputs.
